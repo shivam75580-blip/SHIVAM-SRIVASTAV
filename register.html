@@ -1,0 +1,73 @@
+<html>
+<head>
+    <title>Online Voting System - Registration</title>
+    <link rel="stylesheet" href="../CSS/Stylesheet.css">
+    <style>
+        #address {
+            width: 23%;
+        }
+        #imagepart {
+            border: 2px solid black;
+            border-radius: 5px;
+            padding: 10px;
+            width: 23%;
+        }
+        #role {
+            border: 2px solid black;
+            border-radius: 5px;
+            padding: 10px;
+            width: 23%;
+        }
+        #role select {
+            border-radius: 5px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="bodySection">
+        <h1>Online Voting System</h1>
+    </div>
+    <hr>
+    <div id="bodySection">
+        <h2>Registration</h2>
+
+        <!-- Important fix: enctype added for image upload -->
+        <form action="../api/register.php" method="post" enctype="multipart/form-data">
+
+            <input type="text" name="name" placeholder="Enter Name" required>
+            <input type="number" name="mobile" placeholder="Enter Mobile" required><br><br>
+
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="cpassword" placeholder="Confirm Password" required><br><br>
+
+            <input id="address" type="text" name="address" placeholder="Address" required><br><br>
+
+            <center>
+                <div id="imagepart">
+                    Upload Image: <input type="file" name="photo" required>
+                </div>
+                <br>
+                <div id="role">
+                    Select your role:
+                    <select name="role" required>
+                        <option value="1">Voter</option>
+                        <option value="2">Group</option>
+                    </select>
+                </div>
+            </center>
+
+            <br>
+            <button style="padding: 5px;
+                            font-size: 15px;
+                            background-color: #3498db;
+                            color: white;
+                            border-radius: 5px;">
+                Register
+            </button>
+            <br><br>
+            Already User? <a href="../routes/login.html">Login here</a>
+        </form>
+    </div>
+</body>
+</html>
